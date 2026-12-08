@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChronosMatrix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./script.js" defer></script>
+</head>
+<body data-theme="light" class="mode-auth">
+  <!-- Welcome Intro -->
+  <section class="welcome-intro" id="welcomeIntro" aria-labelledby="welcomeTitle">
+    <div class="welcome-intro__content">
+      <div class="welcome-intro__mark" aria-hidden="true">CM</div>
+      <p class="welcome-intro__eyebrow">CHRONOSMATRIX</p>
+      <h1 id="welcomeTitle">Welcome.</h1>
+      <p class="welcome-intro__description">By Firjatullah</p>
+      <div class="welcome-intro__progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <!-- Auth Screen -->
+  <main class="auth-wrapper" id="authWrapper">
+    <div class="auth-tabs" role="tablist" aria-label="Pilih mode autentikasi">
+      <button type="button" class="auth-tab is-active" id="showLoginTab" role="tab" aria-selected="true" aria-controls="loginPanel">Log In</button>
+      <button type="button" class="auth-tab" id="showRegisterTab" role="tab" aria-selected="false" aria-controls="registerPanel">Register</button>
+    </div>
+
+    <section id="loginPanel" class="auth-panel">
+      <form id="loginForm" class="auth-form">
+        <h1>Log In</h1>
+        <p id="loginMessage" class="form-message" role="alert" aria-live="polite" hidden></p>
+        <div class="input-box">
+          <input type="text" id="loginUsername" name="username" placeholder="Username or Email" autocomplete="username" maxlength="80" />
+        </div>
+        <div class="input-box">
+          <input type="password" id="loginPassword" name="password" placeholder="Password" autocomplete="current-password" maxlength="128" />
+          <button type="button" class="toggle-pass-btn" data-toggle-pass="loginPassword" aria-label="Tampilkan atau sembunyikan password">Lihat</button>
+        </div>
+        <div class="auth-links">
+          <a href="#" id="forgotPasswordLink">Forgot Password</a>
+        </div>
+        <button type="submit" class="btn-primary" id="loginButton">Log In</button>
+      </form>
+    </section>
+
+    <section id="registerPanel" class="auth-panel" hidden>
+      <form id="registerForm" class="auth-form" novalidate>
+        <h1>Register</h1>
+        <p id="registerMessage" class="form-message" role="alert" aria-live="polite" hidden></p>
+        <div class="input-box">
+          <input type="text" id="registerFullName" name="fullName" placeholder="Full Name" autocomplete="name" maxlength="80" required />
+        </div>
+        <div class="input-box">
+          <input type="text" id="registerUsername" name="username" placeholder="Username" autocomplete="username" maxlength="50" required />
+        </div>
+        <div class="input-box">
+          <input type="email" id="registerEmail" name="email" placeholder="Email" autocomplete="email" maxlength="80" required />
+        </div>
+        <div class="input-box">
+          <input type="tel" id="registerPhone" name="phone" placeholder="Phone Number" autocomplete="tel" maxlength="20" required />
+        </div>
+        <div class="input-box">
+          <input type="password" id="registerPassword" name="password" placeholder="Password" autocomplete="new-password" maxlength="128" required />
+          <button type="button" class="toggle-pass-btn" data-toggle-pass="registerPassword" aria-label="Tampilkan atau sembunyikan password">Lihat</button>
+        </div>
+        <div class="input-box">
+          <input type="password" id="registerPasswordConfirm" name="confirmPassword" placeholder="Confirm Password" autocomplete="new-password" maxlength="128" required />
+          <button type="button" class="toggle-pass-btn" data-toggle-pass="registerPasswordConfirm" aria-label="Tampilkan atau sembunyikan password">Lihat</button>
+        </div>
+        <button type="submit" class="btn-primary" id="registerButton">Register</button>
+      </form>
+    </section>
+
+    <div class="social-auth">
+      <div class="social-divider"><span>or continue with</span></div>
+      <div class="social-buttons">
+        <button type="button" class="social-btn" data-provider="Google">Google</button>
+        <button type="button" class="social-btn" data-provider="GitHub">GitHub</button>
+        <button type="button" class="social-btn" data-provider="Facebook">Facebook</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Dashboard App -->
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" id="mainSidebar" aria-label="Navigasi utama">
+      <div class="sidebar-brand" title="ChronosMatrix Dashboard">
+        <div class="brand-logo">CM</div>
+        <span class="brand-name">ChronosMatrix</span>
+      </div>
+
+      <nav class="nav-list" aria-label="Menu utama">
+        <button type="button" class="nav-btn active" data-view="home" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">✦</span>
+          <span class="nav-tooltip" data-i18n="nav.home">Beranda</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="bookmarks">
+          <span class="nav-icon" aria-hidden="true">🔖</span>
+          <span class="nav-tooltip" data-i18n="nav.bookmarks">Disimpan</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="schedule">
+          <span class="nav-icon" aria-hidden="true">🕒</span>
+          <span class="nav-tooltip" data-i18n="nav.schedule">Jadwal</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="project">
+          <span class="nav-icon" aria-hidden="true">📁</span>
+          <span class="nav-tooltip" data-i18n="nav.project">Proyek</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="settings">
+          <span class="nav-icon" aria-hidden="true">⚙</span>
+          <span class="nav-tooltip" data-i18n="nav.settings">Pengaturan</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button type="button" class="nav-btn" id="themeToggleBtn" data-theme-toggle aria-pressed="false">
+          <span class="nav-icon" aria-hidden="true">🌓</span>
+          <span class="nav-tooltip" data-theme-toggle-label>Mode Gelap</span>
+        </button>
+        <button type="button" class="nav-btn" id="logoutBtn">
+          <span class="nav-icon" aria-hidden="true">↪</span>
+          <span class="nav-tooltip" data-i18n="nav.logout">Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <!-- VIEW 1: HOME -->
+      <div class="app-view is-active" data-view-panel="home">
+        <header class="top-header">
+          <div class="greeting-wrap">
+            <h1 data-i18n="home.greeting">Hai Firja,</h1>
+            <div class="greeting-sub">
+              <span data-i18n="home.weather">Hari ini hujan!</span>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <div class="search-box">
+              <input type="text" id="searchInput" placeholder="Cari pelajaran, tutor..." data-i18n-placeholder="home.search" />
+            </div>
+          </div>
+        </header>
+
+        <section aria-label="Ringkasan dan Layanan">
+          <div class="progress-grid">
+            <div class="progress-card card-overall" id="overallCard">
+              <div class="overall-top">
+                <div class="overall-score">204<span>/300</span></div>
+                <div class="overall-label" data-i18n="summary.completedLessons">Pelajaran selesai</div>
+              </div>
+              <div>
+                <div class="overall-mid">
+                  <div>
+                    <div class="overall-pct">68%</div>
+                    <div class="overall-sub" data-i18n="summary.curriculumDone">Kurikulum selesai</div>
+                  </div>
+                  <div class="check-badge">✓</div>
+                </div>
+                <div class="linear-track">
+                  <div class="linear-fill" style="width: 68%; background: #f59e0b;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="progress-card card-storage" data-subject="Server Storage">
+              <div>
+                <div class="subject-icon icon-storage">HDD</div>
+                <div class="subject-title">Server Storage</div>
+                <div class="subject-sub" data-i18n="summary.storage">Penyimpanan</div>
+              </div>
+              <div class="subject-bottom">
+                <div class="ring-wrap">
+                  <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+                    <circle cx="22" cy="22" r="18" fill="none" stroke="#d1fae5" stroke-width="4" />
+                    <circle cx="22" cy="22" r="18" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="17.0" />
+                  </svg>
+                  <span class="ring-text">85%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="progress-card card-vps" data-subject="VPS 1">
+              <div>
+                <div class="subject-icon icon-vps">VPS</div>
+                <div class="subject-title">VPS 1</div>
+                <div class="subject-sub" data-i18n="summary.virtualServer">Server privat virtual</div>
+              </div>
+              <div class="subject-bottom">
+                <div class="ring-wrap">
+                  <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+                    <circle cx="22" cy="22" r="18" fill="none" stroke="#e9d5ff" stroke-width="4" />
+                    <circle cx="22" cy="22" r="18" fill="none" stroke="#8b5cf6" stroke-width="4" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="87.1" />
+                  </svg>
+                  <span class="ring-text">23%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="progress-card card-drive" data-subject="Google Drive">
+              <div>
+                <div class="subject-icon icon-drive">DRV</div>
+                <div class="subject-title">Google Drive</div>
+                <div class="subject-sub" data-i18n="summary.cloudStorage">Penyimpanan cloud</div>
+              </div>
+              <div class="subject-bottom">
+                <div class="ring-wrap">
+                  <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+                    <circle cx="22" cy="22" r="18" fill="none" stroke="#dbeafe" stroke-width="4" />
+                    <circle cx="22" cy="22" r="18" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="59.9" />
+                  </svg>
+                  <span class="ring-text">47%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bottom-grid">
+          <div class="panel-card">
+            <div class="section-header">
+              <div class="section-title-group">
+                <h2 class="section-title" data-i18n="activity.title">Aktivitas terbaru</h2>
+              </div>
+              <button type="button" class="icon-btn-sm" id="activityFilterBtn" aria-label="Filter aktivitas">Filter</button>
+            </div>
+            <div class="filter-bar" id="activityFilterBar">
+              <button type="button" class="filter-chip active" data-filter="all" data-i18n="activity.all">Semua</button>
+              <button type="button" class="filter-chip" data-filter="New task" data-i18n="activity.newTask">Tugas baru</button>
+              <button type="button" class="filter-chip" data-filter="Due tomorrow" data-i18n="activity.dueTomorrow">Jatuh tempo besok</button>
+              <button type="button" class="filter-chip" data-filter="Exam schedule" data-i18n="activity.exams">Ujian</button>
+              <button type="button" class="filter-chip" data-filter="Lab graded" data-i18n="activity.graded">Dinilai</button>
+            </div>
+            <div class="activity-list" id="activityList"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="section-header">
+              <div class="section-title-group">
+                <h2 class="section-title" data-i18n="blocking.title">Catatan hambatan</h2>
+              </div>
+              <button type="button" class="icon-btn-sm" id="courseFilterBtn" aria-label="Urutkan catatan hambatan">Urut</button>
+            </div>
+            <div class="filter-bar" id="courseSortBar">
+              <button type="button" class="filter-chip active" data-sort="default" data-i18n="blocking.default">Default</button>
+              <button type="button" class="filter-chip" data-sort="high" data-i18n="blocking.highestProgress">Progres tertinggi</button>
+              <button type="button" class="filter-chip" data-sort="low" data-i18n="blocking.needsFocus">Perlu perhatian</button>
+            </div>
+            <div class="courses-list" id="coursesList"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- VIEW 2: BOOKMARKS -->
+      <div class="app-view workspace-page" data-view-panel="bookmarks" hidden>
+        <header class="top-header">
+          <div class="greeting-wrap">
+            <h1 data-i18n="bookmarks.title">Tautan Favorit</h1>
+            <div class="greeting-sub"><span data-i18n="bookmarks.subtitle">Kumpulkan situs web dan tautan penting Anda.</span></div>
+          </div>
+        </header>
+        <section class="workspace-card">
+          <h2 data-i18n="bookmarks.saved">URL tersimpan</h2>
+          <p data-i18n="bookmarks.description">Simpan tautan dengan nama dan keterangan agar mudah ditemukan kembali.</p>
+          <div class="bookmark-toolbar">
+            <span class="bookmark-count" id="bookmarkCount"></span>
+            <button class="bookmark-add-button" id="openUrlBookmarkModal" type="button">
+              <span>+</span>
+              <span data-i18n="bookmarks.addUrl">Tambah URL</span>
+            </button>
+          </div>
+          <div class="bookmark-url-grid" id="bookmarkUrlList" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <!-- VIEW 3: SCHEDULE -->
+      <div class="app-view workspace-page" data-view-panel="schedule" hidden>
+        <header class="top-header">
+          <div class="greeting-wrap">
+            <h1 data-i18n="schedule.title">Jadwal</h1>
+            <div class="greeting-sub"><span data-i18n="schedule.subtitle">Atur jadwal belajar dan kegiatan Anda.</span></div>
+          </div>
+        </header>
+        <section class="workspace-card">
+          <h2 data-i18n="schedule.activities">Jadwal kegiatan</h2>
+          <p data-i18n="schedule.description">Ruang untuk melihat dan mengelola jadwal belajar Anda.</p>
+          <div class="sample-list">
+            <article class="sample-item schedule-sample-row">
+              <div class="schedule-time"><strong>09:00</strong><span>Senin, 7 Des</span></div>
+              <div>
+                <span class="sample-tag">Contoh • Belajar</span>
+                <h3>Belajar Algoritma</h3>
+                <p>Materi: struktur data dasar</p>
+              </div>
+            </article>
+            <article class="sample-item schedule-sample-row">
+              <div class="schedule-time"><strong>13:30</strong><span>Selasa, 8 Des</span></div>
+              <div>
+                <span class="sample-tag">Contoh • Tugas</span>
+                <h3>Mengerjakan Project</h3>
+                <p>Target: menyelesaikan rancangan awal</p>
+              </div>
+            </article>
+            <article class="sample-item schedule-sample-row">
+              <div class="schedule-time"><strong>10:00</strong><span>Jumat, 11 Des</span></div>
+              <div>
+                <span class="sample-tag">Contoh • Review</span>
+                <h3>Ulasan Mingguan</h3>
+                <p>Meninjau catatan dan progres belajar.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- VIEW 4: PROJECT -->
+      <div class="app-view workspace-page" data-view-panel="project" hidden>
+        <header class="top-header">
+          <div class="greeting-wrap">
+            <h1 data-i18n="project.title">Proyek</h1>
+            <div class="greeting-sub"><span data-i18n="project.subtitle">Pantau pekerjaan dan proyek yang sedang Anda kerjakan.</span></div>
+          </div>
+        </header>
+        <section class="workspace-card">
+          <h2 data-i18n="project.list">Daftar proyek</h2>
+          <p data-i18n="project.description">Ruang kerja untuk menyimpan rencana dan progres proyek Anda.</p>
+          <div class="sample-grid">
+            <article class="sample-item">
+              <span class="sample-tag">Contoh • Berjalan</span>
+              <h3>Website Portofolio</h3>
+              <p>Menyusun halaman profil dan karya.</p>
+              <div class="sample-progress"><span style="width: 68%"></span></div>
+              <div class="sample-meta">68% selesai</div>
+            </article>
+            <article class="sample-item">
+              <span class="sample-tag">Contoh • Perencanaan</span>
+              <h3>Aplikasi Catatan Belajar</h3>
+              <p>Mengumpulkan kebutuhan dan merancang fitur.</p>
+              <div class="sample-progress"><span style="width: 32%"></span></div>
+              <div class="sample-meta">32% selesai</div>
+            </article>
+            <article class="sample-item">
+              <span class="sample-tag">Contoh • Berjalan</span>
+              <h3>Dashboard Analitik</h3>
+              <p>Menampilkan ringkasan progres belajar.</p>
+              <div class="sample-progress"><span style="width: 84%"></span></div>
+              <div class="sample-meta">84% selesai</div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- VIEW 5: SETTINGS -->
+      <div class="app-view workspace-page" data-view-panel="settings" hidden>
+        <header class="top-header">
+          <div class="greeting-wrap">
+            <h1 data-i18n="settings.title">Pengaturan</h1>
+            <div class="greeting-sub"><span data-i18n="settings.subtitle">Atur preferensi tampilan ChronosMatrix.</span></div>
+          </div>
+        </header>
+        <section class="workspace-card">
+          <h2 data-i18n="settings.appearance">Tampilan</h2>
+          <p data-i18n="settings.appearanceDescription">Pilih tampilan yang nyaman digunakan. Preferensi disimpan di browser ini.</p>
+          <div class="settings-sample-list">
+            <div class="sample-item settings-sample-row">
+              <div>
+                <h3 data-i18n="settings.theme">Tema aplikasi</h3>
+                <p data-i18n="settings.themeDescription">Ubah antara tampilan terang dan gelap.</p>
+              </div>
+              <button class="link-action" type="button" data-theme-toggle aria-pressed="false">
+                <span data-theme-toggle-label>Mode Gelap</span>
+              </button>
+            </div>
+            <div class="sample-item settings-sample-row">
+              <div>
+                <h3 data-i18n="settings.language">Bahasa</h3>
+                <p id="languageCurrent">Bahasa Indonesia</p>
+              </div>
+              <button class="link-action" id="languageToggleBtn" type="button"><span id="languageTarget">English</span></button>
+            </div>
+          </div>
+
+          <div class="background-picker-section">
+            <h3 data-i18n="settings.background">Latar belakang</h3>
+            <p data-i18n="settings.backgroundDescription">Pilih gambar tema dari folder ./assets/.</p>
+            <div class="background-options" role="group">
+              <button class="background-option" type="button" data-background-option="tema1.jpg" aria-pressed="false">
+                <img src="./assets/tema1.jpg" alt="Tema 1" /><span>Tema 1</span>
+              </button>
+              <button class="background-option" type="button" data-background-option="tema2.jpg" aria-pressed="false">
+                <img src="./assets/tema2.jpg" alt="Tema 2" /><span>Tema 2</span>
+              </button>
+              <button class="background-option" type="button" data-background-option="tema3.jpeg" aria-pressed="false">
+                <img src="./assets/tema3.jpeg" alt="Tema 3" /><span>Tema 3</span>
+              </button>
+              <button class="background-option" type="button" data-background-option="tema4.avif" aria-pressed="false">
+                <img src="./assets/tema4.avif" alt="Tema 4" /><span>Tema 4</span>
+              </button>
+              <button class="background-option" type="button" data-background-option="tema5.jpg" aria-pressed="false">
+                <img src="./assets/tema5.jpg" alt="Tema 5" /><span>Tema 5</span>
+              </button>
+              <button class="background-option" type="button" data-background-option="tema6.jpg" aria-pressed="false">
+                <img src="./assets/tema6.jpg" alt="Tema 6" /><span>Tema 6</span>
+              </button>
+            </div>
+            <div class="background-picker-status" data-background-status aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Right Panel -->
+    <aside class="right-panel" id="rightSchedulePanel" aria-label="Jadwal dan linimasa">
+      <div class="sync-bar">
+        <button type="button" class="sync-btn" id="syncGoogleBtn">
+          <span class="dot dot-green"></span>
+          <span id="syncText" data-i18n="sidebar.sync">Sinkronkan dengan Google</span>
+        </button>
+        <div class="sync-icons">
+          <button type="button" class="icon-btn-sm" id="bellBtn" aria-label="Notifikasi">🔔</button>
+          <button type="button" class="icon-btn-sm" id="helpBtn" aria-label="Bantuan">?</button>
+        </div>
+      </div>
+
+      <div class="schedule-header">
+        <div>
+          <h2 data-i18n="schedule.title">Jadwal</h2>
+          <div class="schedule-month" id="scheduleMonthLabel">October 2026</div>
+        </div>
+        <div class="cal-nav">
+          <button type="button" class="cal-nav-btn" id="prevMonthBtn" aria-label="Bulan sebelumnya">‹</button>
+          <button type="button" class="cal-nav-btn" id="nextMonthBtn" aria-label="Bulan berikutnya">›</button>
+        </div>
+      </div>
+
+      <div class="calendar-card">
+        <div class="cal-card-top">
+          <span class="cal-week-label" id="calWeekLabel">Week 42 • October</span>
+          <span class="pill-purple" id="calEventsBadge">3 Events</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend">
+          <span class="legend-item"><span class="dot dot-purple"></span> <span data-i18n="calendar.lesson">Pelajaran</span></span>
+          <span class="legend-item"><span class="dot dot-pink"></span> <span data-i18n="calendar.exam">Ujian</span></span>
+          <span class="legend-item"><span class="dot dot-amber"></span> <span data-i18n="calendar.club">Klub</span></span>
+        </div>
+      </div>
+
+      <div>
+        <div class="timeline-header">
+          <span class="timeline-title" data-i18n="calendar.todayTimeline">LINIMASA HARI INI</span>
+          <span class="timeline-day" id="timelineDayName">Wednesday</span>
+        </div>
+        <div class="timeline-list" id="timelineList"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- URL Bookmark Modal -->
+  <div class="url-modal-backdrop" id="urlBookmarkModal" aria-hidden="true">
+    <section class="url-modal-card" role="dialog" aria-modal="true" aria-labelledby="urlBookmarkTitle">
+      <button class="url-modal-close" id="closeUrlBookmarkModal" type="button" aria-label="Tutup dialog">×</button>
+      <p class="url-modal-eyebrow">ChronosMatrix</p>
+      <h2 id="urlBookmarkTitle">Tambah URL</h2>
+      <form class="url-modal-form" id="urlBookmarkForm" novalidate>
+        <label for="websiteName">Nama Web</label>
+        <input id="websiteName" name="name" type="text" maxlength="80" required placeholder="Contoh: Dokumentasi MDN" />
+
+        <label for="websiteUrl">URL</label>
+        <input id="websiteUrl" name="url" type="text" maxlength="2048" required placeholder="https://contoh.com" />
+
+        <label for="websiteDescription">Keterangan</label>
+        <textarea id="websiteDescription" name="description" rows="3" maxlength="300" placeholder="Catatan singkat tentang situs ini..."></textarea>
+
+        <p class="url-modal-feedback" id="urlBookmarkFeedback" role="alert" hidden></p>
+        <div class="url-modal-actions">
+          <button class="url-modal-delete" id="deleteUrlBookmark" type="button" hidden>Hapus URL</button>
+          <button class="url-modal-cancel" id="cancelUrlBookmark" type="button">Batal</button>
+          <button class="url-modal-save" type="submit">Simpan URL</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">Detail</h3>
+        <button type="button" class="icon-btn-sm" id="closeModalBtn" aria-label="Tutup modal">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</body>
+</html>
